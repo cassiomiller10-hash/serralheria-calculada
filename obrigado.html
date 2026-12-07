@@ -26,44 +26,57 @@ small{color:#8A8F98;display:block;margin-top:14px;font-size:13.5px}
 <body>
 <div class="haz"></div>
 <div class="p">
-  <h1 id="t">Preparando seus <span class="o">arquivos</span>…</h1>
+  <h1 id="t">Conferindo o <span class="o">pagamento</span>…</h1>
   <p id="s">Só um instante.</p>
   <div class="card" id="dl" style="display:none">
     <b>Toque para baixar</b>
     <p style="margin-top:4px">Salve no celular ou no computador. O download é feito aqui mesmo, nesta página.</p>
     <div id="lista"></div>
-    <small><b>Salve esta página nos favoritos</b> ou copie o endereço: é por ela que você baixa de novo quando precisar. Dúvidas: serralheria@niverzinho.com.br</small>
+    <small>Número do seu pagamento: <b id="num"></b>. <b>Salve esta página nos favoritos</b>: é por ela que você baixa de novo quando precisar. Dúvidas: serralheria@niverzinho.com.br</small>
   </div>
-  <div class="card" id="er" style="display:none">
-    <b>Não encontramos o seu acesso</b>
-    <p style="margin-top:4px">Esta página abre sozinha depois do pagamento aprovado. Se você pagou por Pix ou boleto e fechou a tela antes, mande o comprovante do Mercado Pago para <a href="mailto:serralheria@niverzinho.com.br">serralheria@niverzinho.com.br</a> e enviamos o link.</p>
+  <div class="card" id="rec" style="display:none">
+    <b>Já pagou e não vê os arquivos?</b>
+    <p style="margin-top:4px">Digite o número do pagamento. Ele está no comprovante do Mercado Pago, como "Número da operação".</p>
+    <input id="pid" inputmode="numeric" placeholder="Ex.: 12345678901" style="width:100%;border:2px solid #D6D0C3;border-radius:8px;padding:14px;font:700 20px Barlow,sans-serif;margin-top:10px">
+    <button class="btn" id="ir">Liberar meus arquivos</button>
+    <div id="msg" style="display:none;margin-top:14px;padding:12px;border-radius:8px;background:#FBE3DF;color:#C8102E;font-weight:500"></div>
+    <small>Pix e boleto podem levar alguns minutos para aprovar. Não deu certo? Mande o comprovante para <a href="mailto:serralheria@niverzinho.com.br">serralheria@niverzinho.com.br</a>.</small>
   </div>
 </div>
 <script>
 (function(){
+  var API = "https://serralheria-entrega.finaliza-tcc.workers.dev/";
   var $ = function(i){ return document.getElementById(i); }, q = new URLSearchParams(location.search);
-  var plano = q.get("p"), k = q.get("k"), st = q.get("collection_status") || q.get("status");
-  function falha(){ $("t").innerHTML = 'Quase <span class="o">lá</span>'; $("s").textContent = ""; $("er").style.display = "block"; }
-  if (!plano || !k || !/^(basico|completo)$/.test(plano) || (st && st !== "approved") || !window.crypto || !crypto.subtle) { if (st && st !== "approved") { $("t").innerHTML = 'Pagamento <span class="o">em análise</span>'; $("s").textContent = "Assim que o Mercado Pago aprovar, atualize esta página."; } else falha(); return; }
+  function pedir(m){ $("t").innerHTML = 'Quase <span class="o">lá</span>'; $("s").textContent = ""; $("dl").style.display = "none"; $("rec").style.display = "block"; if (m) { $("msg").textContent = m; $("msg").style.display = "block"; } else $("msg").style.display = "none"; }
   function b64(s){ s = s.replace(/-/g, "+").replace(/_/g, "/"); var b = atob(s), u = new Uint8Array(b.length); for (var i = 0; i < b.length; i++) u[i] = b.charCodeAt(i); return u; }
-  var chave;
-  try { chave = crypto.subtle.importKey("raw", b64(k), "AES-GCM", false, ["decrypt"]); } catch (e) { falha(); return; }
-  fetch("e/" + plano + ".json").then(function(r){ return r.json(); }).then(function(man){
-    $("t").innerHTML = 'Pagamento <span class="o">aprovado</span>'; $("s").textContent = "Obrigado pela compra. Bom trabalho na oficina."; $("dl").style.display = "block";
-    man.forEach(function(a){
-      var b = document.createElement("button"); b.className = "btn"; b.textContent = a.rotulo;
-      b.addEventListener("click", function(){
-        b.disabled = true; var txt = b.textContent; b.textContent = "Baixando…";
-        Promise.all([chave, fetch("e/" + a.arquivo).then(function(r){ return r.arrayBuffer(); })]).then(function(v){
-          var buf = new Uint8Array(v[1]); return crypto.subtle.decrypt({ name: "AES-GCM", iv: buf.slice(0, 12) }, v[0], buf.slice(12));
-        }).then(function(plain){
-          var url = URL.createObjectURL(new Blob([plain], { type: a.tipo })), l = document.createElement("a"); l.href = url; l.download = a.nome; document.body.appendChild(l); l.click(); l.remove();
-          setTimeout(function(){ URL.revokeObjectURL(url); }, 60000); b.disabled = false; b.textContent = txt;
-        }).catch(function(){ b.disabled = false; b.textContent = txt; falha(); });
+  function liberar(id, plano, k){
+    var chave = crypto.subtle.importKey("raw", b64(k), "AES-GCM", false, ["decrypt"]);
+    fetch("e/" + plano + ".json").then(function(r){ return r.json(); }).then(function(man){
+      $("t").innerHTML = 'Pagamento <span class="o">aprovado</span>'; $("s").textContent = "Obrigado pela compra. Bom trabalho na oficina.";
+      $("num").textContent = id; $("rec").style.display = "none"; $("dl").style.display = "block"; $("lista").innerHTML = "";
+      man.forEach(function(a){
+        var b = document.createElement("button"); b.className = "btn"; b.textContent = a.rotulo;
+        b.addEventListener("click", function(){
+          b.disabled = true; var txt = b.textContent; b.textContent = "Baixando…";
+          Promise.all([chave, fetch("e/" + a.arquivo).then(function(r){ return r.arrayBuffer(); })]).then(function(v){
+            var buf = new Uint8Array(v[1]); return crypto.subtle.decrypt({ name: "AES-GCM", iv: buf.slice(0, 12) }, v[0], buf.slice(12));
+          }).then(function(plain){
+            var url = URL.createObjectURL(new Blob([plain], { type: a.tipo })), l = document.createElement("a"); l.href = url; l.download = a.nome; document.body.appendChild(l); l.click(); l.remove();
+            setTimeout(function(){ URL.revokeObjectURL(url); }, 60000); b.disabled = false; b.textContent = txt;
+          }).catch(function(){ b.disabled = false; b.textContent = "Falhou. Toque para tentar de novo"; });
+        });
+        $("lista").appendChild(b);
       });
-      $("lista").appendChild(b);
-    });
-  }).catch(falha);
+      if (history.replaceState) history.replaceState(null, "", location.pathname + "?payment_id=" + encodeURIComponent(id));
+    }).catch(function(){ pedir("Falha ao carregar os arquivos. Tente de novo."); });
+  }
+  function conferir(id){
+    $("msg").style.display = "none";
+    fetch(API + "?payment_id=" + encodeURIComponent(id)).then(function(r){ return r.json(); }).then(function(j){ if (j.ok) liberar(id, j.plano, j.k); else pedir(j.erro); }).catch(function(){ pedir("Falha de conexão. Tente de novo."); });
+  }
+  var id = (q.get("payment_id") || q.get("collection_id") || "").replace(/\D/g, "");
+  if (!window.crypto || !crypto.subtle) pedir("Seu navegador não permite abrir os arquivos aqui. Abra esta página no Chrome ou no Safari."); else if (id) conferir(id); else pedir("");
+  $("ir").addEventListener("click", function(){ var v = $("pid").value.replace(/\D/g, ""); if (v) conferir(v); });
 })();
 </script>
 </body>
