@@ -1,0 +1,401 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#15171C">
+<title>Serralheria Calculada | Pare de chutar o perfil e o preço</title>
+<meta name="description" content="25 projetos de móveis de metal com vista 3D, lista de corte e o peso que cada um aguenta. Com a planilha que mostra quanto cobrar e quanto sobra.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;700&family=Barlow+Condensed:wght@600;700;800&display=swap" rel="stylesheet">
+<!--
+  ANTES DE PUBLICAR, TROQUE:
+  1. Os três links de checkout em LINKS, no fim do arquivo.
+  2. Nome/CNPJ, e-mail de suporte, Termos e Privacidade no rodapé.
+  3. Cole aqui o Pixel da Meta e o rastreamento.
+  4. "Revisado por engenheiro mecânico" só pode ir ao ar depois da revisão.
+  5. Se o preço de lançamento tiver data REAL para acabar, preencha LANCAMENTO_ATE (fim do arquivo). Sem data real, deixe vazio.
+-->
+<style>
+:root{--ink:#15171C;--ink2:#1F232B;--paper:#F5F2EC;--orange:#FF6A13;--od:#B84300;--mute:#8A8F98;--line:#D6D0C3;--red:#C8102E;--green:#1E8E4E}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{font-family:Barlow,system-ui,sans-serif;background:#0E0F12;color:var(--ink);font-size:17px;line-height:1.5;-webkit-font-smoothing:antialiased}
+.page{max-width:560px;margin:0 auto;background:var(--paper);padding-bottom:calc(78px + env(safe-area-inset-bottom));overflow:hidden}
+img{max-width:100%;display:block}
+h1,h2,h3,.c{font-family:"Barlow Condensed",sans-serif;text-transform:uppercase;line-height:1;letter-spacing:.005em}
+h1{font-size:13.2vw;font-weight:800}
+h2{font-size:10.4vw;font-weight:800;margin-bottom:12px}
+h3{font-size:25px;font-weight:700}
+@media(min-width:560px){h1{font-size:74px}h2{font-size:58px}}
+.k{font-family:"Barlow Condensed",sans-serif;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--orange);font-size:13.5px;margin-bottom:10px;display:block}
+.o{color:var(--orange)}
+section{padding:52px 20px}
+.dark{background:var(--ink);color:#fff}.dark p{color:#C9CDD4}.dark p b,.dark li b{color:#fff}
+.haz{height:12px;background:repeating-linear-gradient(-45deg,var(--orange) 0 12px,var(--ink) 12px 24px)}
+.lead{font-size:19px}
+.btn{display:block;width:100%;background:var(--orange);color:#fff;font-family:"Barlow Condensed",sans-serif;font-weight:800;font-size:25px;letter-spacing:.03em;text-transform:uppercase;text-decoration:none;padding:19px 14px;border-radius:10px;border:0;cursor:pointer;box-shadow:0 6px 0 var(--od);text-align:center;-webkit-tap-highlight-color:transparent}
+.btn:active{transform:translateY(4px);box-shadow:0 2px 0 var(--od)}
+.btn small{display:block;font-family:Barlow,sans-serif;font-weight:500;font-size:13px;letter-spacing:0;text-transform:none;opacity:.92;margin-top:2px}
+.btn.ghost{background:transparent;color:var(--ink);box-shadow:none;border:2px solid var(--ink);font-size:21px;padding:14px}
+.sub{font-size:13.5px;color:var(--mute);text-align:center;margin-top:14px}
+.topo{background:var(--orange);color:#fff;text-align:center;font-family:"Barlow Condensed",sans-serif;font-weight:700;letter-spacing:.1em;text-transform:uppercase;font-size:14.5px;padding:8px 12px}
+/* hero */
+.hero{padding:30px 20px 0}
+.hero h1 span{display:block}
+.hero .lead{margin:16px 0 22px;color:#D5D8DD}
+.chips{display:grid;grid-template-columns:1fr 1fr;gap:6px 10px;margin:18px 0 0;font-size:14px;color:#C9CDD4}
+.chips span:before{content:"✓";color:var(--orange);font-weight:700;margin-right:7px}
+.shot{background:var(--paper);margin:28px -20px 0;padding:14px 8px 6px;position:relative}
+.shot .selo{position:absolute;right:14px;top:14px;background:var(--ink);color:#fff;border-radius:10px;padding:8px 12px;font-family:"Barlow Condensed",sans-serif;font-weight:800;font-size:26px;line-height:.9;text-align:right;border-bottom:4px solid var(--orange)}
+.shot .selo small{display:block;font-size:11.5px;letter-spacing:.14em;color:var(--orange);font-weight:700}
+/* vozes */
+.rail{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;margin:20px -20px 0;padding:4px 20px 14px;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+.rail::-webkit-scrollbar{display:none}
+.rail>*{scroll-snap-align:center;flex:0 0 82%}
+.voz{background:#fff;border-radius:12px;border-left:6px solid var(--orange);padding:18px 16px;font-size:18px;font-weight:500;line-height:1.35}
+.voz:before{content:"“";font-family:"Barlow Condensed",sans-serif;font-size:60px;line-height:.5;color:var(--orange);display:block;margin-bottom:6px}
+.dica-rail{font-size:12.5px;color:var(--mute);text-align:center;letter-spacing:.08em;text-transform:uppercase}
+/* simulador */
+.sim{background:var(--ink2);border:1px solid #2F343D;border-radius:14px;padding:18px 16px;margin-top:22px}
+.sim label{display:block;font-size:14.5px;color:#C9CDD4;margin:12px 0 5px}
+.sim .campo{display:flex;align-items:center;background:#fff;border-radius:8px;overflow:hidden}
+.sim .campo span{padding:0 10px 0 12px;font-weight:700;color:var(--mute)}
+.sim input[type=number]{flex:1;border:0;padding:14px 10px 14px 0;font:700 21px Barlow,sans-serif;color:var(--ink);width:100%;min-width:0;background:transparent;outline:0}
+.sim input[type=range]{width:100%;accent-color:var(--orange);height:34px}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px}
+.duo>div{background:#fff;color:var(--ink);border-radius:10px;padding:12px 10px;text-align:center}
+.duo small{display:block;font-family:"Barlow Condensed",sans-serif;font-weight:700;letter-spacing:.12em;text-transform:uppercase;font-size:12px;color:var(--mute)}
+.duo b{font-family:"Barlow Condensed",sans-serif;font-weight:800;font-size:31px;line-height:1.05;display:block}
+.veredito{margin-top:10px;border-radius:10px;padding:14px 12px;text-align:center;font-family:"Barlow Condensed",sans-serif;font-weight:800;text-transform:uppercase;font-size:23px;line-height:1.08}
+.veredito.ruim{background:#FBE3DF;color:var(--red)}.veredito.bom{background:#D9F2E3;color:var(--green)}
+.veredito small{display:block;font-family:Barlow,sans-serif;font-weight:500;text-transform:none;font-size:13.5px;color:#4B5058;margin-top:4px}
+.nota{font-size:12.5px;color:var(--mute);margin-top:10px}
+/* itens */
+.itens{list-style:none;display:grid;gap:14px;margin-top:20px}
+.itens li{display:grid;grid-template-columns:46px 1fr;gap:12px}
+.itens .num{font-family:"Barlow Condensed",sans-serif;font-weight:800;font-size:44px;color:var(--orange);line-height:.85}
+.itens b{font-family:"Barlow Condensed",sans-serif;font-size:23px;text-transform:uppercase;display:block;line-height:1.05;margin-bottom:2px}
+.pg{flex:0 0 74%!important}
+.pg img{border-radius:8px;box-shadow:0 10px 26px rgba(0,0,0,.45)}
+/* projetos */
+.pj{background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px;position:relative;flex:0 0 62%!important}
+.pj img{height:150px;width:100%;object-fit:contain;margin:16px 0 8px}
+.pj .n{position:absolute;top:8px;left:12px;font-family:"Barlow Condensed",sans-serif;font-weight:800;color:var(--orange);font-size:24px}
+.pj figcaption{font-family:"Barlow Condensed",sans-serif;font-weight:700;font-size:20px;line-height:1.05}
+.pj figcaption b{display:inline-block;background:var(--ink);color:#fff;font-family:Barlow,sans-serif;font-size:13px;padding:3px 9px;border-radius:20px;margin-top:8px}
+/* mock */
+.mock{background:#fff;color:var(--ink);border-radius:12px;padding:14px;font-size:15px;box-shadow:0 14px 34px rgba(0,0,0,.4);margin-top:14px}
+.mock .row{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:9px 6px;border-bottom:1px solid var(--line)}
+.mock .in{background:#FFF7B8;font-weight:700;color:#1239C4;border-radius:4px;padding:1px 8px;text-align:right}
+.mock .res{background:#D9F2E3;border:0;border-radius:8px;margin-top:10px;font-family:"Barlow Condensed",sans-serif;font-weight:800;font-size:27px;text-transform:uppercase;color:var(--green);justify-content:center}
+.mock .res.bad{background:#FBE3DF;color:var(--red);font-size:20px;text-align:center}
+.mock .big{font-family:"Barlow Condensed",sans-serif;font-weight:800;font-size:23px;white-space:nowrap}
+.tag{display:inline-block;background:var(--orange);color:#fff;font-family:"Barlow Condensed",sans-serif;font-weight:700;letter-spacing:.14em;text-transform:uppercase;font-size:13px;padding:4px 10px;border-radius:4px;margin:26px 0 10px}
+/* objecoes */
+.obj{background:#fff;border:1px solid var(--line);border-radius:12px;padding:18px 16px;margin-top:12px}
+.obj q{font-family:"Barlow Condensed",sans-serif;font-weight:800;font-size:25px;line-height:1.08;display:block;margin-bottom:8px;text-transform:uppercase;quotes:"“" "”"}
+.obj p{font-size:16px;color:#3E434B}
+/* oferta */
+.pilha{list-style:none;margin:18px 0 6px}
+.pilha li{padding:11px 0 11px 34px;position:relative;border-bottom:1px solid #2F343D;font-size:16.5px;color:#D5D8DD}
+.pilha li:before{content:"✓";position:absolute;left:2px;top:9px;width:22px;height:22px;border-radius:50%;background:var(--orange);color:#fff;font-weight:700;font-size:14px;display:grid;place-items:center}
+.plano{background:#fff;color:var(--ink);border-radius:16px;padding:26px 18px 20px;margin-top:26px}
+.plano.top{border:4px solid var(--orange);position:relative}
+.plano .selo{position:absolute;top:-17px;left:50%;transform:translateX(-50%);white-space:nowrap;background:var(--orange);color:#fff;font-family:"Barlow Condensed",sans-serif;font-weight:800;letter-spacing:.12em;text-transform:uppercase;padding:6px 16px;border-radius:20px;font-size:15px}
+.preco{font-family:"Barlow Condensed",sans-serif;font-weight:800;font-size:92px;line-height:.95;margin:8px 0 0;text-align:center}
+.preco small{font-size:30px;vertical-align:top;margin-right:4px;line-height:1.5}
+.plano .un{text-align:center;color:var(--mute);font-size:14px;margin-bottom:14px}
+.plano ul{list-style:none;margin:10px 0 20px}
+.plano li{padding:8px 0 8px 28px;position:relative;border-bottom:1px solid var(--line);font-size:16px}
+.plano li:before{content:"✓";position:absolute;left:2px;color:var(--green);font-weight:700}
+.plano li b,.plano p b{color:var(--ink)}.plano .sub{color:#5B6068}
+.plano li.x{color:var(--mute);text-decoration:line-through}.plano li.x:before{content:"✕";color:var(--mute)}
+.conta{background:var(--ink2);border-radius:12px;padding:16px;margin-top:22px;font-size:15.5px;color:#C9CDD4}
+.gar{display:grid;grid-template-columns:78px 1fr;gap:14px;align-items:center;background:#fff;border:2px solid var(--ink);border-radius:14px;padding:18px 16px}
+.selo7{width:78px;height:78px;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center;font-family:"Barlow Condensed",sans-serif;font-weight:800;font-size:36px;line-height:.8;text-align:center}
+.selo7 small{display:block;font-size:12px;letter-spacing:.14em;color:var(--orange)}
+details{background:#fff;border:1px solid var(--line);border-radius:10px;margin-bottom:10px;padding:0 16px}
+summary{cursor:pointer;font-family:"Barlow Condensed",sans-serif;font-weight:700;font-size:22px;line-height:1.1;padding:17px 30px 17px 0;list-style:none;position:relative}
+summary::-webkit-details-marker{display:none}
+summary:after{content:"+";position:absolute;right:0;top:11px;font-size:30px;color:var(--orange)}
+details[open] summary:after{content:"–"}
+details p{padding:0 0 16px;color:#3E434B;font-size:16px}
+footer{background:var(--ink);color:#8A8F98;font-size:13px;padding:30px 20px}
+footer a{color:#C9CDD4}
+.fixa{position:fixed;left:0;right:0;bottom:0;z-index:50;transform:translateY(110%);transition:transform .25s}
+.fixa.on{transform:none}
+.fixa div{max-width:560px;margin:0 auto;background:var(--ink);border-top:3px solid var(--orange);padding:10px 14px calc(10px + env(safe-area-inset-bottom));display:flex;align-items:center;justify-content:space-between;gap:12px}
+.fixa span{color:#fff;font-family:"Barlow Condensed",sans-serif;font-weight:700;font-size:18px;line-height:1.05;text-transform:uppercase}
+.fixa span small{display:block;color:var(--orange);font-size:13px;letter-spacing:.06em}
+.fixa .btn{width:auto;font-size:20px;padding:12px 18px;box-shadow:0 4px 0 var(--od);white-space:nowrap}
+.modal{position:fixed;inset:0;background:rgba(10,11,14,.86);display:none;align-items:flex-end;justify-content:center;z-index:99}
+.modal.on{display:flex}
+.modal .box{background:#fff;border-radius:18px 18px 0 0;max-width:560px;width:100%;padding:24px 20px calc(22px + env(safe-area-inset-bottom));text-align:center;border-top:10px solid var(--orange)}
+.modal h3{font-size:36px;font-weight:800;margin-bottom:8px}
+.modal .nq{display:block;margin-top:16px;color:var(--mute);font-size:15px;padding:8px}
+</style>
+</head>
+<body>
+<div class="page">
+
+<div class="topo" id="topo">Preço de lançamento · a partir de R$ 10</div>
+
+<header class="dark hero">
+  <span class="k">Para serralheiro e para quem está começando</span>
+  <h1><span>Pare de chutar</span><span>o perfil.</span><span class="o">E o preço.</span></h1>
+  <p class="lead">25 projetos de móveis de metal que já vêm com <b style="color:#fff">o peso que aguentam</b>. E a planilha que mostra <b style="color:#fff">quanto cobrar e quanto sobra</b> no seu bolso.</p>
+  <a class="btn" href="#oferta">Quero parar de chutar<small>a partir de R$ 10 · acesso na hora</small></a>
+  <div class="chips"><span>Vista 3D em todos</span><span>Lista e plano de corte</span><span>Abre no celular</span><span>Garantia de 7 dias</span></div>
+  <div class="shot"><div class="selo">450 kg<small>ESTA AGUENTA</small></div><img src="img/hero.png" alt="Mesa de jantar ampulheta em vista 3D" width="1100"></div>
+</header>
+
+<section>
+  <span class="k">Você não está sozinho</span>
+  <h2>Solda bem.<br>O problema é outro.</h2>
+  <p>É isto que serralheiro escreve nos comentários dos vídeos de orçamento:</p>
+  <div class="rail">
+    <div class="voz">Sou serralheiro há 30 anos e não sabia dar preço dos meus biscates. Vivia levando prejuízo</div>
+    <div class="voz">Esse é meu maior desafio em meu aprendizado de serralheria. Não sei dar preço.</div>
+    <div class="voz">Qual a medida do metalon que você usou nesses moveis? Aguenta peso as prateleiras?</div>
+    <div class="voz">conhecendo o povo da minha cidade se cobrar 400 nessas duas peças ainda acham caro.</div>
+    <div class="voz">Tô começando e não sei como cobrar</div>
+  </div>
+  <p class="dica-rail">arraste para o lado →</p>
+  <p class="nota" style="text-align:center">Comentários públicos em vídeos de serralheria no YouTube. Não são clientes deste material.</p>
+</section>
+
+<section class="dark">
+  <span class="k">Teste agora, de graça</span>
+  <h2>Material vezes dois <span class="o">dá lucro?</span></h2>
+  <p>Ponha os números do seu último serviço e veja.</p>
+  <div class="sim">
+    <label for="sm">Quanto gastou de material</label><div class="campo"><span>R$</span><input id="sm" type="number" inputmode="decimal" value="300"></div>
+    <label for="sh">Horas de trabalho, da compra à entrega</label><div class="campo"><span>h</span><input id="sh" type="number" inputmode="decimal" value="8"></div>
+    <label for="ss">Quanto você quer tirar por mês</label><div class="campo"><span>R$</span><input id="ss" type="number" inputmode="decimal" value="4000"></div>
+    <label for="sf">Aluguel, luz, MEI, gasolina por mês</label><div class="campo"><span>R$</span><input id="sf" type="number" inputmode="decimal" value="1500"></div>
+    <div class="duo"><div><small>Cobrando material x2</small><b id="rx">R$ 600</b></div><div><small>Custo de verdade</small><b id="rc">R$ 687</b></div></div>
+    <div class="veredito ruim" id="rv">Você pagou R$ 87 para trabalhar<small>e ainda nem sobrou lucro para a oficina</small></div>
+    <p class="nota">Conta simplificada: 22 dias de 6 horas produtivas, 18% em cima do material para perda de barra, eletrodo e disco. A planilha do plano completo faz a conta inteira, com ajudante, entrega, taxa da maquininha e simulador de desconto.</p>
+  </div>
+  <p style="margin-top:22px"><a class="btn" href="#oferta">Quero a planilha que faz essa conta</a></p>
+</section>
+
+<section>
+  <span class="k">A outra pergunta</span>
+  <h2>“Aguenta <span class="o">quanto</span>?”</h2>
+  <p>Arraste e veja quanto um metalon 50x30 parede 2,00 aguenta de peso espalhado.</p>
+  <div class="sim" style="background:#fff;border-color:var(--line)">
+    <label for="sv" style="color:var(--ink);font-weight:700">Vão livre entre os apoios: <span id="vv" class="o">2,0 m</span></label>
+    <input id="sv" type="range" min="0" max="22" value="12">
+    <div class="duo"><div style="background:var(--orange);color:#fff"><small style="color:#fff">Em pé</small><b id="vp">162 kg</b></div><div style="background:var(--ink);color:#fff"><small>Deitado</small><b id="vd">75 kg</b></div></div>
+    <p class="nota">Mesmo aço, mesmo preço. Só muda o lado. A calculadora do plano completo faz isso para 90 perfis.</p>
+  </div>
+  <p style="margin-top:18px">Quem responde isso <b>em quilos</b> na frente do cliente passa outra segurança na hora de fechar.</p>
+</section>
+
+<section class="dark">
+  <span class="k">A Serralheria Calculada</span>
+  <h2>Não é pack de 3 mil desenhos.<br><span class="o">São 25 projetos completos.</span></h2>
+  <p class="lead">Poucos, escolhidos entre os móveis que mais saem. Cada um pronto para fabricar e para vender.</p>
+  <ul class="itens">
+    <li><span class="num">1</span><div><b>Vista 3D</b><p>Mostre no celular e feche o serviço antes de cortar a primeira barra.</p></div></li>
+    <li><span class="num">2</span><div><b>Quanto aguenta, em quilos</b><p>Com a conta explicada sem fórmula. Você fala com segurança.</p></div></li>
+    <li><span class="num">3</span><div><b>Medidas e lista de corte</b><p>Cada peça com perfil, comprimento e ângulo do corte da ponta.</p></div></li>
+    <li><span class="num">4</span><div><b>Plano de corte desenhado</b><p>Quantas barras de 6 metros comprar e onde cortar para sobrar o mínimo.</p></div></li>
+    <li><span class="num">5</span><div><b>Passo a passo e dica de oficina</b><p>A ordem que dá menos retrabalho e o que não pode mudar.</p></div></li>
+  </ul>
+  <div class="rail" style="margin-top:26px">
+    <div class="pg"><img loading="lazy" src="img/pg-projeto.jpg" alt="Abertura de um projeto"></div>
+    <div class="pg"><img loading="lazy" src="img/pg-corte.jpg" alt="Medidas, lista e plano de corte"></div>
+    <div class="pg"><img loading="lazy" src="img/pg-conta.jpg" alt="A conta e o passo a passo"></div>
+    <div class="pg"><img loading="lazy" src="img/pg-basico.jpg" alt="Página que explica vão e carga"></div>
+  </div>
+  <p class="dica-rail">páginas de verdade do ebook →</p>
+</section>
+
+<section>
+  <span class="k">O catálogo</span>
+  <h2>Os 25 projetos</h2>
+  <p>Bancadas, estantes, mesas de jantar, mesas de centro, aparadores, rack, bistrô, banqueta e bancos.</p>
+  <div class="rail">
+<figure class="pj"><span class="n">01</span><img loading="lazy" src="img/p01.png" alt="Bancada de oficina em vista 3D"><figcaption>Bancada de oficina<b>aguenta 500 kg</b></figcaption></figure>
+<figure class="pj"><span class="n">02</span><img loading="lazy" src="img/p02.png" alt="Bancada pesada de 2 metros em vista 3D"><figcaption>Bancada pesada de 2 metros<b>aguenta 500 kg</b></figcaption></figure>
+<figure class="pj"><span class="n">03</span><img loading="lazy" src="img/p03.png" alt="Estante industrial de 5 níveis em vista 3D"><figcaption>Estante industrial de 5 níveis<b>aguenta 200 kg</b></figcaption></figure>
+<figure class="pj"><span class="n">04</span><img loading="lazy" src="img/p04.png" alt="Estante de depósito de 4 níveis em vista 3D"><figcaption>Estante de depósito de 4 níveis<b>aguenta 500 kg</b></figcaption></figure>
+<figure class="pj"><span class="n">05</span><img loading="lazy" src="img/p05.png" alt="Mesa de jantar de 4 pernas em vista 3D"><figcaption>Mesa de jantar de 4 pernas<b>aguenta 460 kg</b></figcaption></figure>
+<figure class="pj"><span class="n">06</span><img loading="lazy" src="img/p06.png" alt="Mesa de jantar com pés em quadro em vista 3D"><figcaption>Mesa de jantar com pés em quadro<b>aguenta 500 kg</b></figcaption></figure>
+<figure class="pj"><span class="n">07</span><img loading="lazy" src="img/p07.png" alt="Mesa de jantar com pés em X em vista 3D"><figcaption>Mesa de jantar com pés em X<b>aguenta 500 kg</b></figcaption></figure>
+<figure class="pj"><span class="n">08</span><img loading="lazy" src="img/p08.png" alt="Mesa de jantar ampulheta em vista 3D"><figcaption>Mesa de jantar ampulheta<b>aguenta 450 kg</b></figcaption></figure>
+<figure class="pj"><span class="n">09</span><img loading="lazy" src="img/p09.png" alt="Mesa de jantar com pés em trapézio em vista 3D"><figcaption>Mesa de jantar com pés em trapézio<b>aguenta 450 kg</b></figcaption></figure>
+<figure class="pj"><span class="n">10</span><img loading="lazy" src="img/p10.png" alt="Mesa de jantar com pés abertos em vista 3D"><figcaption>Mesa de jantar com pés abertos<b>aguenta 500 kg</b></figcaption></figure>
+<figure class="pj"><span class="n">11</span><img loading="lazy" src="img/p11.png" alt="Mesa de reunião de 2,40 m em vista 3D"><figcaption>Mesa de reunião de 2,40 m<b>aguenta 500 kg</b></figcaption></figure>
+<figure class="pj"><span class="n">12</span><img loading="lazy" src="img/p12.png" alt="Escrivaninha com pés em quadro em vista 3D"><figcaption>Escrivaninha com pés em quadro<b>aguenta 200 kg</b></figcaption></figure>
+<figure class="pj"><span class="n">13</span><img loading="lazy" src="img/p13.png" alt="Mesa de centro simples em vista 3D"><figcaption>Mesa de centro simples<b>aguenta 200 kg</b></figcaption></figure>
+<figure class="pj"><span class="n">14</span><img loading="lazy" src="img/p14.png" alt="Mesa de centro cubo com prateleira em vista 3D"><figcaption>Mesa de centro cubo com prateleira<b>aguenta 200 kg</b></figcaption></figure>
+<figure class="pj"><span class="n">15</span><img loading="lazy" src="img/p15.png" alt="Mesa de centro ampulheta em vista 3D"><figcaption>Mesa de centro ampulheta<b>aguenta 200 kg</b></figcaption></figure>
+<figure class="pj"><span class="n">16</span><img loading="lazy" src="img/p16.png" alt="Mesa lateral cubo em vista 3D"><figcaption>Mesa lateral cubo<b>aguenta 200 kg</b></figcaption></figure>
+<figure class="pj"><span class="n">17</span><img loading="lazy" src="img/p17.png" alt="Mesa de cabeceira em vista 3D"><figcaption>Mesa de cabeceira<b>aguenta 200 kg</b></figcaption></figure>
+<figure class="pj"><span class="n">18</span><img loading="lazy" src="img/p18.png" alt="Aparador de 4 pernas em vista 3D"><figcaption>Aparador de 4 pernas<b>aguenta 160 kg</b></figcaption></figure>
+<figure class="pj"><span class="n">19</span><img loading="lazy" src="img/p19.png" alt="Aparador com pés em quadro em vista 3D"><figcaption>Aparador com pés em quadro<b>aguenta 160 kg</b></figcaption></figure>
+<figure class="pj"><span class="n">20</span><img loading="lazy" src="img/p20.png" alt="Rack para TV em vista 3D"><figcaption>Rack para TV<b>aguenta 140 kg</b></figcaption></figure>
+<figure class="pj"><span class="n">21</span><img loading="lazy" src="img/p21.png" alt="Mesa bistrô alta em vista 3D"><figcaption>Mesa bistrô alta<b>aguenta 200 kg</b></figcaption></figure>
+<figure class="pj"><span class="n">22</span><img loading="lazy" src="img/p22.png" alt="Banqueta alta em vista 3D"><figcaption>Banqueta alta<b>aguenta 200 kg</b></figcaption></figure>
+<figure class="pj"><span class="n">23</span><img loading="lazy" src="img/p23.png" alt="Banco industrial em vista 3D"><figcaption>Banco industrial<b>aguenta 200 kg</b></figcaption></figure>
+<figure class="pj"><span class="n">24</span><img loading="lazy" src="img/p24.png" alt="Banco com pés em trapézio em vista 3D"><figcaption>Banco com pés em trapézio<b>aguenta 200 kg</b></figcaption></figure>
+<figure class="pj"><span class="n">25</span><img loading="lazy" src="img/p25.png" alt="Mão-francesa para prateleira em vista 3D"><figcaption>Mão-francesa para prateleira<b>aguenta 80 kg</b></figcaption></figure>
+  </div>
+  <p class="dica-rail">arraste para ver os 25 →</p>
+  <p style="margin-top:22px"><a class="btn" href="#oferta">Quero os 25 projetos</a></p>
+</section>
+
+<section class="dark">
+  <span class="k">No plano completo</span>
+  <h2>Duas planilhas fazem <span class="o">a conta por você</span></h2>
+  <span class="tag">Planilha 1</span>
+  <h3>Calculadora de barras</h3>
+  <p>O cliente quer a mesa 40 cm mais comprida? Escolha o perfil, digite o vão e o peso.</p>
+  <div class="mock">
+    <div class="row"><span>Qual barra?</span><span class="in">Metalon 50x30 em pé, parede 2,00</span></div>
+    <div class="row"><span>Vão livre</span><span class="in">1,40 m</span></div>
+    <div class="row"><span>Peso em cima</span><span class="in">150 kg</span></div>
+    <div class="row res">Sim, aguenta</div>
+    <div class="row"><span>Aguenta até</span><span class="big">251 kg</span></div>
+    <div class="row"><span>Vai envergar</span><span class="big">2,6 mm</span></div>
+  </div>
+  <span class="tag">Planilha 2</span>
+  <h3>Precificação</h3>
+  <p>O cliente pediu desconto? Digite o valor e veja na hora se ainda sobra.</p>
+  <div class="mock">
+    <div class="row"><span>Preço mínimo</span><span class="big">R$ 1.258</span></div>
+    <div class="row"><span>Preço sugerido</span><span class="big o">R$ 1.585</span></div>
+    <div class="row"><span>No seu bolso</span><span class="big">R$ 544</span></div>
+    <div class="row"><span>Cliente quer pagar</span><span class="in">R$ 1.100</span></div>
+    <div class="row res bad">Prejuízo: come parte do seu salário</div>
+  </div>
+  <p class="nota">Telas de exemplo, com valores de exemplo. Você troca pelos seus números.</p>
+</section>
+
+<section>
+  <span class="k">Sem enrolação</span>
+  <h2>“Mas no meu caso…”</h2>
+  <div class="obj"><q>Na minha cidade ninguém paga isso.</q><p>Pode ser. Por isso a planilha mostra o seu <b>preço mínimo</b>: o valor abaixo do qual você paga para trabalhar. Com ele na mão, você sabe até onde pode baixar e quando é melhor recusar.</p></div>
+  <div class="obj"><q>Já tenho pack com milhares de projetos.</q><p>Ótimo, desenho não falta. Abra um deles e procure: está escrito quanto aguenta? Tem o plano de corte na barra? Tem quanto cobrar? É isso que este material entrega.</p></div>
+  <div class="obj"><q>Não sei mexer em planilha.</q><p>Você só digita nas células amarelas. A resposta aparece grande: <b>sim, aguenta</b> ou <b>não aguenta</b>, preço mínimo e preço sugerido.</p></div>
+  <div class="obj"><q>Estou começando agora.</q><p>Os projetos de quatro pernas são os mais fáceis e estão marcados. O material traz o passo a passo geral e dicas de solda em tubo fino. Ele não ensina a soldar do zero.</p></div>
+  <div class="obj"><q>Serve para portão, mezanino, carretinha?</q><p>Não, e a gente fala isso com todas as letras. Esses serviços seguram gente e veículo: pedem projeto próprio e engenheiro responsável.</p></div>
+</section>
+
+<section class="dark" id="oferta">
+  <div class="haz" style="margin:-52px -20px 40px"></div>
+  <span class="k">Preço de lançamento</span>
+  <h2>Tudo isso por menos que <span class="o">um corte errado</span></h2>
+  <ul class="pilha">
+    <li><b>Ebook com os 25 projetos</b>: 3D, carga, lista e plano de corte</li>
+    <li><b>Calculadora de barras</b>: 90 perfis, responde se aguenta</li>
+    <li><b>Planilha de precificação</b>: preço mínimo, sugerido e simulador de desconto</li>
+    <li><b>Tabelas prontas</b> de carga por vão, aço dobrado e laminado</li>
+    <li><b>Os 25 projetos já lançados</b> na planilha de preço</li>
+  </ul>
+  <div class="plano top">
+    <span class="selo">Leva tudo</span>
+    <h3 style="text-align:center">Plano completo</h3>
+    <div class="preco"><small>R$</small>19,90</div>
+    <p class="un">pagamento único · sem mensalidade</p>
+    <a class="btn" data-plano="completo" href="#">Quero o completo<small>download liberado assim que o pagamento aprova</small></a>
+    <p class="sub">Garantia de 7 dias. Não serviu, devolvemos.</p>
+  </div>
+  <div class="plano">
+    <h3 style="text-align:center">Plano básico</h3>
+    <div class="preco" style="font-size:64px"><small>R$</small>10</div>
+    <p class="un">só o ebook</p>
+    <ul><li><b>Ebook com os 25 projetos</b></li><li class="x">Calculadora de barras</li><li class="x">Planilha de precificação</li><li class="x">Tabelas prontas</li></ul>
+    <a class="btn ghost" data-plano="basico" href="#">Quero só o básico</a>
+  </div>
+  <div class="conta"><b style="color:#fff">Faça a conta:</b> uma barra de metalon cortada errado custa mais que R$ 19,90. Um orçamento dado no chute, também. O material se paga no primeiro serviço em que você não errar um dos dois.</div>
+</section>
+
+<section>
+  <div class="gar"><div class="selo7">7<small>DIAS</small></div><div><h3>Risco zero</h3><p style="font-size:16px">Abra, leia, use a planilha num orçamento de verdade. Não serviu? Peça o reembolso em até 7 dias pelo canal da compra e devolvemos o valor inteiro.</p></div></div>
+  <span class="k" style="margin-top:40px">De onde vêm os números</span>
+  <h2>A conta está à mostra</h2>
+  <p>O material foi <b>revisado por engenheiro mecânico</b>. No fim do ebook há uma página com todos os critérios: resistência do aço, margem de segurança e limite de envergadura.</p>
+  <p style="margin-top:10px">A carga indicada vale para <b>peso parado e bem espalhado</b>, com o projeto feito como está no desenho.</p>
+</section>
+
+<section style="padding-top:0">
+  <span class="k">Dúvidas</span>
+  <h2>Perguntas frequentes</h2>
+  <details><summary>Como eu recebo?</summary><p>Assim que o Mercado Pago aprova o pagamento, você é levado para a página de download. O ebook é um PDF e as planilhas são arquivos de Excel. Salve a página de download nos favoritos para baixar de novo.</p></details>
+  <details><summary>Abre no celular?</summary><p>O PDF abre em qualquer celular. As planilhas foram feitas no Excel; no celular, use o aplicativo do Excel.</p></details>
+  <details><summary>Posso vender os móveis que eu fizer?</summary><p>Pode e deve. Os projetos são para você fabricar e vender. O que não pode é revender ou distribuir o ebook e as planilhas.</p></details>
+  <details><summary>Aguenta mesmo o que está escrito?</summary><p>A carga vale para o projeto feito como está no desenho, com peso parado e espalhado. Solda malfeita, perfil diferente ou vão maior mudam a conta. Para outras medidas, use a calculadora.</p></details>
+  <details><summary>A planilha já vem com o preço do aço?</summary><p>Vem com valores de exemplo, para você ver funcionando. Você digita o preço do quilo na sua cidade uma vez e ela recalcula tudo.</p></details>
+  <details><summary>É mensalidade?</summary><p>Não. Pagamento único.</p></details>
+</section>
+
+<section class="dark" style="text-align:center">
+  <h2>O próximo cliente vai perguntar <span class="o">“aguenta?”</span> e <span class="o">“quanto fica?”</span></h2>
+  <p class="lead" style="margin:6px 0 22px">Você pode responder no olho de novo. Ou em quilos e em reais.</p>
+  <a class="btn" href="#oferta">Quero responder certo<small>a partir de R$ 10 · garantia de 7 dias</small></a>
+</section>
+
+<footer>
+  <p class="c" style="color:#fff;font-size:22px;font-weight:800">Serralheria Calculada</p>
+  <p style="margin-top:8px">Material de apoio à fabricação de móveis, bancadas e estantes. Não substitui projeto de engenharia nem responsável técnico em estruturas que sustentem pessoas ou veículos.</p>
+    <p style="margin-top:8px">Este site não é afiliado ao Facebook nem à Meta Platforms, Inc.</p>
+</footer>
+</div>
+
+<div class="fixa" id="fixa"><div><span>25 projetos + planilhas<small>a partir de R$ 10</small></span><a class="btn" href="#oferta">Ver planos</a></div></div>
+
+<div class="modal" id="up" role="dialog" aria-modal="true" aria-labelledby="upt">
+  <div class="box">
+    <span class="k">Espera um segundo</span>
+    <h3 id="upt">O completo por <span class="o">R$ 14,90</span></h3>
+    <p>O básico responde “aguenta quanto?”. Quem responde “quanto eu cobro?” são as planilhas. Só nesta tela, o plano completo sai por R$ 14,90 em vez de R$ 19,90.</p>
+    <p style="margin-top:16px"><a class="btn" data-plano="completo_desconto" href="#">Sim, quero o completo por R$ 14,90</a></p>
+    <a class="nq" data-plano="basico_direto" href="#">Não, quero só o básico por R$ 10</a>
+  </div>
+</div>
+
+<script>
+// TROQUE pelos links de checkout antes de publicar
+var LINKS = { completo: "#checkout-completo-19-90", completo_desconto: "#checkout-completo-14-90", basico: "#checkout-basico-10" };
+// Só preencha se o preço de lançamento tiver data REAL para acabar. Formato: "2027-01-15T23:59:00-03:00". Vazio = sem contagem.
+var LANCAMENTO_ATE = "";
+var TAB = {"v": [0.8, 0.9, 1.0, 1.1, 1.2, 1.3, 1.4, 1.5, 1.6, 1.7, 1.8, 1.9, 2.0, 2.1, 2.2, 2.3, 2.4, 2.5, 2.6, 2.7, 2.8, 2.9, 3.0], "pe": [444, 394, 354, 322, 294, 271, 251, 234, 219, 206, 192, 171, 154, 139, 126, 114, 104, 95, 87, 80, 74, 68, 63], "dei": [328, 291, 262, 231, 193, 164, 140, 122, 106, 93, 82, 73, 65, 59, 53, 47, 43, 39, 35, 32, 29, 26, 24]};
+(function(){
+  var $ = function(i){ return document.getElementById(i); };
+  function brl(v){ return "R$ " + Math.round(v).toLocaleString("pt-BR"); }
+  function sim(){
+    var m = +$("sm").value || 0, h = +$("sh").value || 0, s = +$("ss").value || 0, f = +$("sf").value || 0;
+    var hora = (s + f) / (22 * 6), custo = m * 1.18 + h * hora, x2 = m * 2, d = x2 - custo, v = $("rv");
+    $("rx").textContent = brl(x2); $("rc").textContent = brl(custo);
+    if (d < 0) { v.className = "veredito ruim"; v.innerHTML = "Você pagou " + brl(-d) + " para trabalhar<small>e ainda nem sobrou lucro para a oficina</small>"; }
+    else { v.className = "veredito bom"; v.innerHTML = "Sobrou " + brl(d) + " de lucro<small>" + (m > 0 ? "é " + Math.round(100 * d / x2) + "% do preço. Um desconto maior que isso já vira prejuízo." : "") + "</small>"; }
+  }
+  ["sm", "sh", "ss", "sf"].forEach(function(i){ $(i).addEventListener("input", sim); }); sim();
+  function vao(){ var i = +$("sv").value; $("vv").textContent = TAB.v[i].toFixed(1).replace(".", ",") + " m"; $("vp").textContent = TAB.pe[i] + " kg"; $("vd").textContent = TAB.dei[i] + " kg"; }
+  $("sv").addEventListener("input", vao); vao();
+  var qs = location.search ? location.search.slice(1) : "";
+  function go(k){ var u = LINKS[k]; if (!u || u.charAt(0) === "#") { alert("Link de checkout ainda não configurado: " + k); return; } location.href = u + (qs ? (u.indexOf("?") > -1 ? "&" : "?") + qs : ""); }
+  var modal = $("up");
+  document.addEventListener("click", function(e){
+    var a = e.target.closest("[data-plano]"); if (!a) { if (e.target === modal) modal.classList.remove("on"); return; }
+    e.preventDefault(); var p = a.getAttribute("data-plano");
+    if (p === "basico") modal.classList.add("on"); else if (p === "basico_direto") go("basico"); else go(p);
+  });
+  var fixa = $("fixa"), of = $("oferta");
+  function bar(){ var r = of.getBoundingClientRect(); fixa.classList.toggle("on", window.scrollY > 500 && (r.top > window.innerHeight || r.bottom < 0)); }
+  window.addEventListener("scroll", bar, {passive: true}); bar();
+  if (LANCAMENTO_ATE) {
+    var fim = new Date(LANCAMENTO_ATE).getTime(), t = $("topo");
+    (function tick(){ var d = fim - Date.now(); if (d <= 0) { t.textContent = "Preço de lançamento encerrado"; return; }
+      var dd = Math.floor(d / 864e5), hh = Math.floor(d % 864e5 / 36e5), mm = Math.floor(d % 36e5 / 6e4);
+      t.textContent = "Preço de lançamento acaba em " + (dd ? dd + "d " : "") + hh + "h " + mm + "min"; setTimeout(tick, 30000); })();
+  }
+})();
+</script>
+</body>
+</html>

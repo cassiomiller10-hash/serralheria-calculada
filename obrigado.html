@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<title>Seus arquivos | Serralheria Calculada</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;700&family=Barlow+Condensed:wght@700;800&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Barlow,system-ui,sans-serif;background:#15171C;color:#fff;font-size:17px;line-height:1.5}
+.p{max-width:520px;margin:0 auto;padding:0 20px 50px}
+.haz{height:12px;background:repeating-linear-gradient(-45deg,#FF6A13 0 12px,#15171C 12px 24px)}
+h1{font-family:"Barlow Condensed",sans-serif;text-transform:uppercase;font-weight:800;font-size:46px;line-height:1;margin:34px 0 10px}
+.o{color:#FF6A13}
+p{color:#C9CDD4}
+.card{background:#fff;color:#15171C;border-radius:14px;padding:20px 18px;margin-top:22px}
+.card p{color:#3E434B}
+.btn{display:block;width:100%;background:#FF6A13;color:#fff;font-family:"Barlow Condensed",sans-serif;font-weight:800;font-size:22px;text-transform:uppercase;text-decoration:none;padding:16px 12px;border-radius:10px;border:0;cursor:pointer;box-shadow:0 5px 0 #B84300;text-align:center;margin-top:12px}
+.btn[disabled]{opacity:.6}
+small{color:#8A8F98;display:block;margin-top:14px;font-size:13.5px}
+</style>
+</head>
+<body>
+<div class="haz"></div>
+<div class="p">
+  <h1 id="t">Preparando seus <span class="o">arquivos</span>…</h1>
+  <p id="s">Só um instante.</p>
+  <div class="card" id="dl" style="display:none">
+    <b>Toque para baixar</b>
+    <p style="margin-top:4px">Salve no celular ou no computador. O download é feito aqui mesmo, nesta página.</p>
+    <div id="lista"></div>
+    <small><b>Salve esta página nos favoritos</b> ou copie o endereço: é por ela que você baixa de novo quando precisar.</small>
+  </div>
+  <div class="card" id="er" style="display:none">
+    <b>Não encontramos o seu acesso</b>
+    <p style="margin-top:4px">Esta página abre sozinha depois do pagamento aprovado. Se você pagou por Pix ou boleto e fechou a tela antes, guarde o comprovante do Mercado Pago e fale com o suporte para receber o link.</p>
+  </div>
+</div>
+<script>
+(function(){
+  var $ = function(i){ return document.getElementById(i); }, q = new URLSearchParams(location.search);
+  var plano = q.get("p"), k = q.get("k"), st = q.get("collection_status") || q.get("status");
+  function falha(){ $("t").innerHTML = 'Quase <span class="o">lá</span>'; $("s").textContent = ""; $("er").style.display = "block"; }
+  if (!plano || !k || !/^(basico|completo)$/.test(plano) || (st && st !== "approved") || !window.crypto || !crypto.subtle) { if (st && st !== "approved") { $("t").innerHTML = 'Pagamento <span class="o">em análise</span>'; $("s").textContent = "Assim que o Mercado Pago aprovar, atualize esta página."; } else falha(); return; }
+  function b64(s){ s = s.replace(/-/g, "+").replace(/_/g, "/"); var b = atob(s), u = new Uint8Array(b.length); for (var i = 0; i < b.length; i++) u[i] = b.charCodeAt(i); return u; }
+  var chave;
+  try { chave = crypto.subtle.importKey("raw", b64(k), "AES-GCM", false, ["decrypt"]); } catch (e) { falha(); return; }
+  fetch("e/" + plano + ".json").then(function(r){ return r.json(); }).then(function(man){
+    $("t").innerHTML = 'Pagamento <span class="o">aprovado</span>'; $("s").textContent = "Obrigado pela compra. Bom trabalho na oficina."; $("dl").style.display = "block";
+    man.forEach(function(a){
+      var b = document.createElement("button"); b.className = "btn"; b.textContent = a.rotulo;
+      b.addEventListener("click", function(){
+        b.disabled = true; var txt = b.textContent; b.textContent = "Baixando…";
+        Promise.all([chave, fetch("e/" + a.arquivo).then(function(r){ return r.arrayBuffer(); })]).then(function(v){
+          var buf = new Uint8Array(v[1]); return crypto.subtle.decrypt({ name: "AES-GCM", iv: buf.slice(0, 12) }, v[0], buf.slice(12));
+        }).then(function(plain){
+          var url = URL.createObjectURL(new Blob([plain], { type: a.tipo })), l = document.createElement("a"); l.href = url; l.download = a.nome; document.body.appendChild(l); l.click(); l.remove();
+          setTimeout(function(){ URL.revokeObjectURL(url); }, 60000); b.disabled = false; b.textContent = txt;
+        }).catch(function(){ b.disabled = false; b.textContent = txt; falha(); });
+      });
+      $("lista").appendChild(b);
+    });
+  }).catch(falha);
+})();
+</script>
+</body>
+</html>
