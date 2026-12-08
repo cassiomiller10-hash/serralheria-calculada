@@ -16,6 +16,11 @@
   4. "Revisado por engenheiro mecânico" só pode ir ao ar depois da revisão.
   5. Se o preço de lançamento tiver data REAL para acabar, preencha LANCAMENTO_ATE (fim do arquivo). Sem data real, deixe vazio.
 -->
+<script>
+// Pixel da Meta: cole o ID aqui para ligar (vazio = desligado)
+var PIXEL_ID = "";
+if (PIXEL_ID) { !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version="2.0";n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,"script","https://connect.facebook.net/en_US/fbevents.js"); fbq("init", PIXEL_ID); fbq("track", "PageView"); }
+</script>
 <style>
 :root{--ink:#15171C;--ink2:#1F232B;--paper:#F5F2EC;--orange:#FF6A13;--od:#B84300;--mute:#8A8F98;--line:#D6D0C3;--red:#C8102E;--green:#1E8E4E}
 *{box-sizing:border-box;margin:0;padding:0}
@@ -134,6 +139,15 @@ footer a{color:#C9CDD4}
 .modal .box{background:#fff;border-radius:18px 18px 0 0;max-width:560px;width:100%;padding:24px 20px calc(22px + env(safe-area-inset-bottom));text-align:center;border-top:10px solid var(--orange)}
 .modal h3{font-size:36px;font-weight:800;margin-bottom:8px}
 .modal .nq{display:block;margin-top:16px;color:var(--mute);font-size:15px;padding:8px}
+.pgbox{text-align:left!important}
+.pgbox label{display:block;font-weight:700;margin:14px 0 6px}
+.pgbox input{width:100%;border:2px solid var(--line);border-radius:10px;padding:15px 14px;font:500 19px Barlow,sans-serif;outline:0}
+.pgbox input:focus{border-color:var(--orange)}
+.pgbox .nota{color:#6B7078}
+.pgerro{display:none;margin-top:10px;padding:10px 12px;border-radius:8px;background:#FBE3DF;color:var(--red);font-weight:500;font-size:15px}
+.pgbox .btn{margin-top:14px}
+#pgqr{width:220px;height:220px;margin:6px auto 4px;border:1px solid var(--line);border-radius:10px}
+.pgval{font-family:"Barlow Condensed",sans-serif;font-weight:800;font-size:44px;line-height:1}
 </style>
 </head>
 <body>
@@ -326,13 +340,13 @@ footer a{color:#C9CDD4}
 <section style="padding-top:0">
   <span class="k">Dúvidas</span>
   <h2>Perguntas frequentes</h2>
-  <details><summary>Como eu recebo?</summary><p>Assim que o Mercado Pago aprova o pagamento, você é levado para a página de download. O ebook é um PDF e as planilhas são arquivos de Excel. Salve a página de download nos favoritos para baixar de novo.</p></details>
+  <details><summary>Como eu recebo?</summary><p>Pagando por Pix, o download libera na mesma tela em poucos segundos. No cartão, assim que o Mercado Pago aprova, você é levado para a página de download. O ebook é um PDF e as planilhas são arquivos de Excel. Salve a página de download nos favoritos para baixar de novo.</p></details>
   <details><summary>Abre no celular?</summary><p>O PDF abre em qualquer celular. As planilhas foram feitas no Excel; no celular, use o aplicativo do Excel.</p></details>
   <details><summary>Posso vender os móveis que eu fizer?</summary><p>Pode e deve. Os projetos são para você fabricar e vender. O que não pode é revender ou distribuir o ebook e as planilhas.</p></details>
   <details><summary>Aguenta mesmo o que está escrito?</summary><p>A carga vale para o projeto feito como está no desenho, com peso parado e espalhado. Solda malfeita, perfil diferente ou vão maior mudam a conta. Para outras medidas, use a calculadora.</p></details>
   <details><summary>A planilha já vem com o preço do aço?</summary><p>Vem com valores de exemplo, para você ver funcionando. Você digita o preço do quilo na sua cidade uma vez e ela recalcula tudo.</p></details>
   <details><summary>É mensalidade?</summary><p>Não. Pagamento único.</p></details>
-  <details><summary>Paguei e não consegui baixar. E agora?</summary><p>Acontece com quem paga por Pix e fecha a tela antes de voltar ao site. Mande o comprovante do Mercado Pago para <a href="mailto:serralheria@niverzinho.com.br">serralheria@niverzinho.com.br</a> e enviamos o link de download.</p></details>
+  <details><summary>Paguei e não consegui baixar. E agora?</summary><p>Abra a página de download do site e digite o número do pagamento, que está no comprovante. Se não der certo, mande o comprovante do Mercado Pago para <a href="mailto:serralheria@niverzinho.com.br">serralheria@niverzinho.com.br</a> e enviamos o link de download.</p></details>
 </section>
 
 <section class="dark" style="text-align:center">
@@ -361,9 +375,30 @@ footer a{color:#C9CDD4}
   </div>
 </div>
 
+<div class="modal" id="pg" role="dialog" aria-modal="true" aria-labelledby="pgk">
+  <div class="box pgbox">
+    <span class="k" id="pgk">Plano completo</span>
+    <div class="pgval" id="pgt">R$ 19,90</div>
+    <div id="pg1">
+      <label for="pge">Seu e-mail</label>
+      <input id="pge" type="email" inputmode="email" autocomplete="email" placeholder="voce@email.com">
+      <p class="nota">Usamos só para identificar o seu pagamento e dar suporte.</p>
+      <div class="pgerro" id="pgm"></div>
+      <button class="btn" id="pgpix">Pagar com Pix<small>libera o download na hora</small></button>
+      <a class="nq" id="pgcard" href="#" style="text-align:center">Prefiro pagar com cartão</a>
+    </div>
+    <div id="pg2" style="display:none;text-align:center">
+      <img id="pgqr" alt="QR Code do Pix">
+      <button class="btn" id="pgcopy">Copiar código Pix</button>
+      <p class="nota" id="pgst" style="font-weight:700;color:var(--ink)">Aguardando o pagamento… esta tela avança sozinha.</p>
+      <p class="nota">No app do seu banco: Pix, copia e cola, cole o código e confirme. O código vale por 30 minutos.</p>
+    </div>
+  </div>
+</div>
+
 <script>
 // TROQUE pelos links de checkout antes de publicar
-var LINKS = {"completo":"https://www.mercadopago.com.br/checkout/v1/redirect?pref_id=192845043-7e1c086b-6b88-4673-bbe1-042b2304e3c8","completo_desconto":"https://www.mercadopago.com.br/checkout/v1/redirect?pref_id=192845043-b053df49-64fb-4b80-be75-31c68cd43a26","basico":"https://www.mercadopago.com.br/checkout/v1/redirect?pref_id=192845043-1712a6da-55ca-4cb4-b1a4-b292f38f0ed5"};
+var LINKS = {"completo":"https://www.mercadopago.com.br/checkout/v1/redirect?pref_id=192845043-d92d6949-5104-4c18-b939-fb7a8a56b025","completo_desconto":"https://www.mercadopago.com.br/checkout/v1/redirect?pref_id=192845043-8981df8f-92f0-4f86-ac2d-7420580daffd","basico":"https://www.mercadopago.com.br/checkout/v1/redirect?pref_id=192845043-317e3d7a-f4f1-4e3f-a0be-798639685a19"};
 // Só preencha se o preço de lançamento tiver data REAL para acabar. Formato: "2027-01-15T23:59:00-03:00". Vazio = sem contagem.
 var LANCAMENTO_ATE = "";
 var TAB = {"v": [0.8, 0.9, 1.0, 1.1, 1.2, 1.3, 1.4, 1.5, 1.6, 1.7, 1.8, 1.9, 2.0, 2.1, 2.2, 2.3, 2.4, 2.5, 2.6, 2.7, 2.8, 2.9, 3.0], "pe": [444, 394, 354, 322, 294, 271, 251, 234, 219, 206, 192, 171, 154, 139, 126, 114, 104, 95, 87, 80, 74, 68, 63], "dei": [328, 291, 262, 231, 193, 164, 140, 122, 106, 93, 82, 73, 65, 59, 53, 47, 43, 39, 35, 32, 29, 26, 24]};
@@ -382,12 +417,46 @@ var TAB = {"v": [0.8, 0.9, 1.0, 1.1, 1.2, 1.3, 1.4, 1.5, 1.6, 1.7, 1.8, 1.9, 2.0
   $("sv").addEventListener("input", vao); vao();
   var qs = location.search ? location.search.slice(1) : "";
   function go(k){ var u = LINKS[k]; if (!u || u.charAt(0) === "#") { alert("Link de checkout ainda não configurado: " + k); return; } location.href = u + (qs ? (u.indexOf("?") > -1 ? "&" : "?") + qs : ""); }
-  var modal = $("up");
-  document.addEventListener("click", function(e){
-    var a = e.target.closest("[data-plano]"); if (!a) { if (e.target === modal) modal.classList.remove("on"); return; }
-    e.preventDefault(); var p = a.getAttribute("data-plano");
-    if (p === "basico") modal.classList.add("on"); else if (p === "basico_direto") go("basico"); else go(p);
+  var API = "https://serralheria-entrega.finaliza-tcc.workers.dev";
+  var OF = { completo: ["Plano completo", "R$ 19,90", 19.9], completo_desconto: ["Plano completo, oferta desta tela", "R$ 14,90", 14.9], basico: ["Plano básico", "R$ 10,00", 10] };
+  var modal = $("up"), pg = $("pg"), atual = null, timer = null, codigo = "";
+  function ck(n){ var m = document.cookie.match("(?:^|; )" + n + "=([^;]*)"); return m ? decodeURIComponent(m[1]) : ""; }
+  function fechaPg(){ pg.classList.remove("on"); if (timer) { clearInterval(timer); timer = null; } }
+  function pagar(p){
+    atual = p; modal.classList.remove("on"); $("pgk").textContent = OF[p][0]; $("pgt").textContent = OF[p][1];
+    $("pg1").style.display = "block"; $("pg2").style.display = "none"; $("pgm").style.display = "none"; $("pgpix").disabled = false; pg.classList.add("on");
+    if (window.fbq) fbq("track", "InitiateCheckout", { value: OF[p][2], currency: "BRL", content_name: OF[p][0] });
+    setTimeout(function(){ try { $("pge").focus(); } catch (e) {} }, 150);
+  }
+  function erroPg(m){ $("pgm").textContent = m; $("pgm").style.display = "block"; $("pgpix").disabled = false; $("pgpix").firstChild.textContent = "Pagar com Pix"; }
+  $("pgpix").addEventListener("click", function(){
+    var email = $("pge").value.trim();
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) { erroPg("Digite um e-mail válido."); return; }
+    $("pgm").style.display = "none"; $("pgpix").disabled = true; $("pgpix").firstChild.textContent = "Gerando o Pix…";
+    fetch(API + "/pix", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ plano: atual, email: email, fbp: ck("_fbp"), fbc: ck("_fbc"), url: location.href }) })
+      .then(function(r){ return r.json(); }).then(function(j){
+        if (!j.ok) { erroPg(j.erro || "Não foi possível gerar o Pix."); return; }
+        codigo = j.copiaECola; $("pgqr").src = "data:image/png;base64," + j.qrBase64; $("pg1").style.display = "none"; $("pg2").style.display = "block";
+        var fim = Date.now() + 30 * 60000;
+        timer = setInterval(function(){
+          if (Date.now() > fim) { clearInterval(timer); $("pgst").textContent = "O código venceu. Feche e gere outro."; return; }
+          fetch(API + "/?payment_id=" + j.id).then(function(r){ return r.json(); }).then(function(s){ if (s.ok) { clearInterval(timer); location.href = "obrigado.html?payment_id=" + j.id; } }).catch(function(){});
+        }, 4000);
+      }).catch(function(){ erroPg("Falha de conexão. Tente de novo."); });
   });
+  $("pgcopy").addEventListener("click", function(){
+    var b = $("pgcopy"), ok = function(){ b.textContent = "Código copiado ✓"; setTimeout(function(){ b.textContent = "Copiar código Pix"; }, 2500); };
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(codigo).then(ok, function(){ prompt("Copie o código Pix:", codigo); });
+    else { var t = document.createElement("textarea"); t.value = codigo; document.body.appendChild(t); t.select(); try { document.execCommand("copy"); ok(); } catch (e) { prompt("Copie o código Pix:", codigo); } t.remove(); }
+  });
+  $("pgcard").addEventListener("click", function(e){ e.preventDefault(); go(atual); });
+  document.addEventListener("click", function(e){
+    var a = e.target.closest("[data-plano]");
+    if (!a) { if (e.target === modal) modal.classList.remove("on"); if (e.target === pg) fechaPg(); return; }
+    e.preventDefault(); var p = a.getAttribute("data-plano");
+    if (p === "basico") modal.classList.add("on"); else pagar(p === "basico_direto" ? "basico" : p);
+  });
+  document.addEventListener("keydown", function(e){ if (e.key === "Escape") { modal.classList.remove("on"); fechaPg(); } });
   var fixa = $("fixa"), of = $("oferta");
   function bar(){ var r = of.getBoundingClientRect(); fixa.classList.toggle("on", window.scrollY > 500 && (r.top > window.innerHeight || r.bottom < 0)); }
   window.addEventListener("scroll", bar, {passive: true}); bar();

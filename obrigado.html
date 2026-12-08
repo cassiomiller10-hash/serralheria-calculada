@@ -8,6 +8,11 @@
 <title>Seus arquivos | Serralheria Calculada</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;700&family=Barlow+Condensed:wght@700;800&display=swap" rel="stylesheet">
+<script>
+// Pixel da Meta: cole o ID aqui para ligar (vazio = desligado)
+var PIXEL_ID = "";
+if (PIXEL_ID) { !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version="2.0";n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,"script","https://connect.facebook.net/en_US/fbevents.js"); fbq("init", PIXEL_ID); fbq("track", "PageView"); }
+</script>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 body{font-family:Barlow,system-ui,sans-serif;background:#15171C;color:#fff;font-size:17px;line-height:1.5}
@@ -72,7 +77,7 @@ small{color:#8A8F98;display:block;margin-top:14px;font-size:13.5px}
   }
   function conferir(id){
     $("msg").style.display = "none";
-    fetch(API + "?payment_id=" + encodeURIComponent(id)).then(function(r){ return r.json(); }).then(function(j){ if (j.ok) liberar(id, j.plano, j.k); else pedir(j.erro); }).catch(function(){ pedir("Falha de conexão. Tente de novo."); });
+    fetch(API + "?payment_id=" + encodeURIComponent(id)).then(function(r){ return r.json(); }).then(function(j){ if (j.ok) { liberar(id, j.plano, j.k); try { if (window.fbq && !localStorage.getItem("sc-p-" + id)) { fbq("track", "Purchase", { value: j.valor, currency: "BRL" }, { eventID: "purchase-" + id }); localStorage.setItem("sc-p-" + id, "1"); } } catch (e) {} } else pedir(j.erro); }).catch(function(){ pedir("Falha de conexão. Tente de novo."); });
   }
   var id = (q.get("payment_id") || q.get("collection_id") || "").replace(/\D/g, "");
   if (!window.crypto || !crypto.subtle) pedir("Seu navegador não permite abrir os arquivos aqui. Abra esta página no Chrome ou no Safari."); else if (id) conferir(id); else pedir("");
